@@ -9,6 +9,10 @@
   "module": "src/main.ts",
   "scripts": {
     "build": "NODE_ENV=production bun run scripts/build.ts",
+    "build:executable": "NODE_ENV=production bun run scripts/build-executable.ts",
+    "build:executable:macos": "NODE_ENV=production bun run scripts/build-executable.ts macos",
+    "build:executable:linux": "NODE_ENV=production bun run scripts/build-executable.ts linux",
+    "build:executable:windows": "NODE_ENV=production bun run scripts/build-executable.ts windows",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
     "start": "NODE_ENV=development tsc && bun .",
     "start:dev": "NODE_ENV=development tsc-watch --onSuccess \"bun .\"",
@@ -22,10 +26,16 @@
     "test:e2e": "bun test ./test/app.e2e-spec.ts"
   },
   "dependencies": {
-    "@nestjs/common": "^10.0.0",
-    "@nestjs/core": "^10.0.0",
-    "@nestjs/mapped-types": "*",
-    "@nestjs/platform-express": "^10.0.0",
+    "@nestjs/axios": "^4.0.0",
+    "@nestjs/common": "^11.0.11",
+    "@nestjs/config": "^4.0.1",
+    "@nestjs/core": "^11.0.11",
+    "@nestjs/devtools-integration": "^0.2.0",
+    "@nestjs/passport": "^11.0.5",
+    "@nestjs/platform-express": "^11.0.11",
+    "@nestjs/schedule": "^5.0.1",
+    "@nestjs/swagger": "^11.2.0",
+    "@nestjs/mapped-types": "^1.0.1",
     "reflect-metadata": "^0.2.0",
     "rxjs": "^7.8.1"
   },

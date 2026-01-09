@@ -1,14 +1,26 @@
 import { build, $ } from 'bun';
 
-await $`rm -rf dist`;
-
-const optionalRequirePackages = [
+// Export optional packages list and detection logic for reuse
+export const optionalRequirePackages = [
   'class-transformer',
   'class-validator',
   '@nestjs/microservices',
   '@nestjs/websockets',
   '@fastify/static',
 ];
+
+export function getExternalPackages(packages: string[] = optionalRequirePackages): string[] {
+  return packages.filter((pkg) => {
+    try {
+      require(pkg);
+      return false;
+    } catch (_) {
+      return true;
+    }
+  });
+}
+
+await $`rm -rf dist`;
 
 const result = await build({
   entrypoints: ['./src/main.ts'],
@@ -18,14 +30,7 @@ const result = await build({
     syntax: true,
     whitespace: true,
   },
-  external: optionalRequirePackages.filter((pkg) => {
-    try {
-      require(pkg);
-      return false;
-    } catch (_) {
-      return true;
-    }
-  }),
+  external: getExternalPackages(),
   splitting: true,
 });
 
